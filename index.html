@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tactical Strike | India's Premier 5v5 Tactical Shooter</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        :root {
+            --primary: #FF4D00;
+            --primary-dark: #E04400;
+            --primary-light: #FF6B33;
+            --secondary: #0066FF;
+            --secondary-dark: #0052CC;
+            --accent: #00FF9D;
+            --accent-dark: #00CC7E;
+            
+            --dark-1: #0A0A0F;
+            --dark-2: #111118;
+            --dark-3: #1A1A24;
+            --dark-4: #242430;
+            
+            --light: #FFFFFF;
+            --light-2: #F8F9FA;
+            --gray: #8A94A6;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            --gradient-accent: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            --gradient-dark: linear-gradient(135deg, var(--dark-1), var(--dark-2));
+            
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 30px rgba(255, 77, 0, 0.3);
+            --shadow-glow-blue: 0 0 30px rgba(0, 102, 255, 0.3);
+            
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-mono: 'Inter', sans-serif;
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-round: 50%;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-1);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        /* ===== LOADER ===== */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .loader-logo .logo-shape {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-round);
+            margin: 0 auto;
+            animation: pulse 2s infinite;
+        }
+
+        .loader-logo .logo-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-round);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            width: 0%;
+            animation: loading 2s ease-in-out infinite;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 77, 0, 0.1);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 0;
+            background: rgba(10, 10, 15, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 18px;
+            color: white;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-primary {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo-secondary {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-link {
+            font-family: var(--font-mono);
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--gray);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--light);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 12px 28px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-round);
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .toggle-line {
+            width: 24px;
+            height: 2px;
+            background: var(--light);
+            transition: var(--transition);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 10, 15, 0.9) 0%,
+                rgba(10, 10, 15, 0.7) 50%,
+                rgba(255, 77, 0, 0.1) 100%
+            );
+            z-index: -1;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255, 77, 0, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-round);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 48px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 80px;
+        }
+
+        .btn-primary {
+            padding: 18px 40px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-round);
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            padding: 18px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-round);
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            color: var(--gray);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scroll-icon {
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--gray);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-wheel {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: var(--radius-round);
+            animation: scroll 2s infinite;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            background: var(--dark-2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, 
+                        rgba(255, 77, 0, 0.05) 0%,
+                        transparent 50%),
+                        radial-gradient(circle at 80% 50%, 
+                        rgba(0, 102, 255, 0.05) 0%,
+                        transparent 50%);
+            pointer-events: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255, 77, 0, 0.1);
+            border: 1px solid rgba(255, 77, 0, 0.3);
+            border-radius: var(--radius-round);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--light);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                        transparent 0%,
+                        rgba(255, 77, 0, 0.05) 50%,
+                        transparent 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 77, 0, 0.1);
+            border-radius: var(--radius-round);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 32px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .feature-title {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 16px;
+        }
+
+        .feature-description {
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-round);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ===== CHARACTERS SECTION ===== */
+        .characters {
+            background: var(--dark-1);
+            position: relative;
+        }
+
+        .characters-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600') center/cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .characters-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .character-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .character-slide {
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 60px;
+        }
+
+        .character-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .character-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-round);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .character-name {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 8px;
+        }
+
+        .character-role {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+
+        .character-description {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .character-stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .stat-name {
+            display: block;
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .character-image {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .character-img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .character-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle at center, 
+                        rgba(255, 77, 0, 0.2) 0%,
+                        transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-round);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-btn:hover {
+            background: var(--gradient-primary);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-round);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* ===== TOURNAMENTS SECTION ===== */
+        .tournaments {
+            background: var(--dark-2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tournaments::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600') center/cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .tournaments-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tournament-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .tournament-card.featured {
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .tournament-header {
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                        rgba(255, 77, 0, 0.1) 0%,
+                        rgba(0, 102, 255, 0.1) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tournament-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-round);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .tournament-title {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 16px;
+        }
+
+        .tournament-description {
+            color: var(--gray);
+            margin-bottom: 32px;
+        }
+
+        .tournament-prize {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .prize-label {
+            font-size: 14px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .prize-amount {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tournament-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tournament-detail {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 77, 0, 0.1);
+            border-radius: var(--radius-round);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            display: block;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .tournament-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* ===== DOWNLOAD SECTION ===== */
+        .download {
+            background: var(--dark-1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, 
+                        rgba(255, 77, 0, 0.1) 0%,
+                        transparent 70%);
+            z-index: 0;
+        }
+
+        .download-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .download-info {
+            text-align: left;
+        }
+
+        .download-title {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 24px;
+        }
+
+        .download-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        .download-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .download-stat {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .download-stat i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .download-stat .stat-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 4px;
+        }
+
+        .download-stat .stat-label {
+            display: block;
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .download-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .download-btn i {
+            font-size: 32px;
+        }
+
+        .download-btn.playstore i {
+            color: #4285F4;
+        }
+
+        .download-btn.appstore i {
+            color: #000;
+        }
+
+        .btn-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-platform {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .download-preview {
+            position: relative;
+        }
+
+        .phone-mockup {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            margin: 0 auto;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .phone-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-3);
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                        var(--dark-1) 0%,
+                        var(--dark-2) 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                45deg,
+                transparent 0%,
+                rgba(255, 77, 0, 0.1) 50%,
+                transparent 100%
+            );
+            animation: screenGlow 3s ease-in-out infinite;
+        }
+
+        .phone-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at center, 
+                        rgba(255, 77, 0, 0.2) 0%,
+                        transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-2);
+            padding: 80px 0 40px;
+            position: relative;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-description {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-round);
+            color: var(--gray);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gradient-primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .legal-link {
+            color: var(--gray);
+            font-size: 12px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .legal-link:hover {
+            color: var(--primary);
+        }
+
+        .age-rating {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .rating-badge {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-round);
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 100%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) translateY(20px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes screenGlow {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 60px;
+            }
+            
+            .character-slide {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .download-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 60px;
+            }
+            
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .nav-toggle {
+                display: flex;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tournament-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .character-slide {
+                padding: 40px 20px;
+            }
+            
+            .tournament-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .tournament-actions {
+                flex-direction: column;
+            }
+            
+            .footer-top {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .download-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .legal-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <div class="logo-shape"></div>
+                <div class="logo-text">TS</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="nav-brand">
+                    <div class="logo-icon">TS</div>
+                    <div class="logo-text">
+                        <div class="logo-primary">TACTICAL</div>
+                        <div class="logo-secondary">STRIKE</div>
+                    </div>
+                </a>
+
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#characters" class="nav-link">Characters</a>
+                    <a href="#tournaments" class="nav-link">Tournaments</a>
+                    <a href="#download" class="nav-link">Download</a>
+                    <button class="nav-btn">Play Now</button>
+                </div>
+
+                <button class="nav-toggle" id="navToggle">
+                    <span class="toggle-line"></span>
+                    <span class="toggle-line"></span>
+                    <span class="toggle-line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <!-- Video background would go here -->
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-particles" id="particles"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">MADE IN INDIA</div>
+                
+                <h1 class="hero-title">
+                    REDEFINE<br>
+                    <span style="color: var(--primary)">TACTICAL</span> COMBAT
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Experience India's first professional 5v5 tactical shooter with dynamic weather, 
+                    interactive maps, and a thriving esports ecosystem. Join 1M+ players today!
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number">1M+</span>
+                        <span class="stat-label">Active Players</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">4.8★</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">₹50L+</span>
+                        <span class="stat-label">Prize Pool</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Matches</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary">
+                        <i class="fab fa-google-play"></i>
+                        Download Now
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fas fa-play"></i>
+                        Watch Trailer
+                    </button>
+                </div>
+                
+                <div class="hero-scroll">
+                    <span>Scroll to explore</span>
+                    <div class="scroll-icon">
+                        <div class="scroll-wheel"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Why Play Tactical Strike?</div>
+                <h2 class="section-title">Game Features</h2>
+                <p class="section-subtitle">Experience next-generation tactical gameplay with cutting-edge features</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3 class="feature-title">Dynamic Weather</h3>
+                    <p class="feature-description">
+                        Real-time weather changes affect gameplay. Rain reduces visibility, fog changes sound propagation.
+                    </p>
+                    <span class="feature-badge">NEW</span>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Interactive Maps</h3>
+                    <p class="feature-description">
+                        Mumbai Docks, Goa Beach, Rajasthan Fort - destructible environments for tactical advantages.
+                    </p>
+                    <span class="feature-badge">INNOVATIVE</span>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="feature-title">Character Progression</h3>
+                    <p class="feature-description">
+                        Unique skill trees for each character. Unlock abilities and evolve your tactics.
+                    </p>
+                    <span class="feature-badge">STRATEGIC</span>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="feature-title">Esports Ready</h3>
+                    <p class="feature-description">
+                        Built-in tournament system, spectator mode, and professional competitive features.
+                    </p>
+                    <span class="feature-badge">COMPETITIVE</span>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Anti-Cheat System</h3>
+                    <p class="feature-description">
+                        Advanced machine learning anti-cheat with real-time detection and fair play guarantee.
+                    </p>
+                    <span class="feature-badge">SECURE</span>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="feature-title">Dedicated Servers</h3>
+                    <p class="feature-description">
+                        Low latency servers across India with 99.9% uptime guarantee for smooth gameplay.
+                    </p>
+                    <span class="feature-badge">RELIABLE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section class="characters" id="characters">
+        <div class="characters-bg"></div>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Choose Your Hero</div>
+                <h2 class="section-title">Legendary Characters</h2>
+                <p class="section-subtitle">Each with unique abilities and playstyles</p>
+            </div>
+            
+            <div class="characters-content">
+                <div class="character-slider">
+                    <div class="slider-container" id="sliderContainer">
+                        <!-- Character 1 -->
+                        <div class="character-slide">
+                            <div class="character-info">
+                                <div class="character-badge">TANK</div>
+                                <h3 class="character-name">CAPTAIN VEER</h3>
+                                <div class="character-role">Frontline Defender</div>
+                                <p class="character-description">
+                                    Ex-Indian Army commando with heavy armor specialization. 
+                                    Can deploy energy shields to protect teammates and control choke points.
+                                </p>
+                                
+                                <div class="character-stats">
+                                    <div class="character-stat">
+                                        <span class="stat-name">Health</span>
+                                        <span class="stat-value">950</span>
+                                    </div>
+                                    <div class="character-stat">
+                                        <span class="stat-name">Armor</span>
+                                        <span class="stat-value">85%</span>
+                                    </div>
+                                    <div class="character-stat">
+                                        <span class="stat-name">Speed</span>
+                                        <span class="stat-value">65%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="tournament-actions">
+                                    <button class="btn-primary">
+                                        <i class="fas fa-user-plus"></i>
+                                        Select Character
+                                    </button>
+                                    <button class="btn-secondary">
+                                        <i class="fas fa-info-circle"></i>
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="character-image">
+                                <div class="character-glow"></div>
+                                <!-- Character image would go here -->
+                                <div style="width: 300px; height: 500px; background: linear-gradient(45deg, var(--dark-3), var(--dark-4)); border-radius: var(--radius-lg);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-controls">
+                        <button class="slider-btn" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <div class="slider-dots">
+                            <span class="slider-dot active"></span>
+                            <span class="slider-dot"></span>
+                            <span class="slider-dot"></span>
+                            <span class="slider-dot"></span>
+                        </div>
+                        
+                        <button class="slider-btn" id="nextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tournaments Section -->
+    <section class="tournaments" id="tournaments">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Competitive Gaming</div>
+                <h2 class="section-title">Esports Tournaments</h2>
+                <p class="section-subtitle">Join India's fastest growing esports ecosystem</p>
+            </div>
+            
+            <div class="tournaments-content">
+                <div class="tournament-card featured">
+                    <div class="tournament-header">
+                        <div class="tournament-badge">FEATURED</div>
+                        <div class="tournament-prize">
+                            <span class="prize-label">Total Prize Pool</span>
+                            <span class="prize-amount">₹50,00,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="container">
+                        <div style="padding: 40px;">
+                            <h3 class="tournament-title">Tactical Strike Pro League 2024</h3>
+                            <p class="tournament-description">
+                                India's premier tactical shooter championship. Open to all teams across India 
+                                with massive ₹50L prize pool and national recognition.
+                            </p>
+                            
+                            <div class="tournament-details">
+                                <div class="tournament-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <span class="detail-label">Date</span>
+                                    <span class="detail-value">Mar 15 - Jun 15</span>
+                                </div>
+                                
+                                <div class="tournament-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <span class="detail-label">Teams</span>
+                                    <span class="detail-value">256 Registered</span>
+                                </div>
+                                
+                                <div class="tournament-detail">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-trophy"></i>
+                                    </div>
+                                    <span class="detail-label">Winner Prize</span>
+                                    <span class="detail-value">₹20,00,000</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tournament-actions">
+                                <button class="btn-primary">
+                                    <i class="fas fa-user-plus"></i>
+                                    Register Team
+                                </button>
+                                <button class="btn-secondary">
+                                    <i class="fas fa-eye"></i>
+                                    View Bracket
+                                </button>
+                                <button class="btn-secondary">
+                                    <i class="fas fa-broadcast-tower"></i>
+                                    Live Stream
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <div class="container">
+            <div class="download-content">
+                <div class="download-info">
+                    <h2 class="download-title">Ready for Battle?</h2>
+                    <p class="download-subtitle">
+                        Join 1 million+ players in India's most competitive 
+                        tactical shooter. Download now for free and start your journey!
+                    </p>
+                    
+                    <div class="download-stats">
+                        <div class="download-stat">
+                            <i class="fas fa-download"></i>
+                            <div>
+                                <div class="stat-number">10M+</div>
+                                <div class="stat-label">Downloads</div>
+                            </div>
+                        </div>
+                        <div class="download-stat">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <div class="stat-number">4.8</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                        </div>
+                        <div class="download-stat">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <div class="stat-number">500MB</div>
+                                <div class="stat-label">Size</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="download-buttons">
+                        <a href="#" class="download-btn playstore">
+                            <i class="fab fa-google-play"></i>
+                            <div class="btn-text">
+                                <span class="btn-label">GET IT ON</span>
+                                <span class="btn-platform">Google Play</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="download-btn appstore">
+                            <i class="fab fa-apple"></i>
+                            <div class="btn-text">
+                                <span class="btn-label">Download on the</span>
+                                <span class="btn-platform">App Store</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-download"></i>
+                            <div class="btn-text">
+                                <span class="btn-label">Direct</span>
+                                <span class="btn-platform">APK Download</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="download-preview">
+                    <div class="phone-mockup">
+                        <div class="phone-glow"></div>
+                        <div class="phone-frame">
+                            <div class="phone-screen"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">TS</div>
+                        <div class="logo-text">
+                            <div class="logo-primary">TACTICAL</div>
+                            <div class="logo-secondary">STRIKE</div>
+                        </div>
+                    </div>
+                    
+                    <p class="footer-description">
+                        India's premier tactical shooter game studio. 
+                        Creating competitive gaming experiences with ❤️ in India.
+                    </p>
+                    
+                    <div class="footer-social">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Game</h4>
+                    <div class="footer-links">
+                        <a href="#features" class="footer-link">Features</a>
+                        <a href="#characters" class="footer-link">Characters</a>
+                        <a href="#tournaments" class="footer-link">Tournaments</a>
+                        <a href="#download" class="footer-link">Download</a>
+                        <a href="#" class="footer-link">Patch Notes</a>
+                        <a href="#" class="footer-link">Server Status</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">About Us</a>
+                        <a href="#" class="footer-link">Careers</a>
+                        <a href="#" class="footer-link">News</a>
+                        <a href="#" class="footer-link">Contact</a>
+                        <a href="#" class="footer-link">Press Kit</a>
+                        <a href="#" class="footer-link">Partners</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-title">Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Help Center</a>
+                        <a href="#" class="footer-link">FAQs</a>
+                        <a href="#" class="footer-link">Community</a>
+                        <a href="#" class="footer-link">Report Bug</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="legal-links">
+                    <a href="#" class="legal-link">Terms of Service</a>
+                    <a href="#" class="legal-link">Privacy Policy</a>
+                    <a href="#" class="legal-link">Cookie Policy</a>
+                    <a href="#" class="legal-link">EULA</a>
+                    <a href="#" class="legal-link">Community Guidelines</a>
+                </div>
+                
+                <p class="copyright">
+                    © 2024 Digital Strike Games Pvt. Ltd. All rights reserved.<br>
+                    CIN: U72900KA2024PTCXXXXXX | Registered in India
+                </p>
+                
+                <div class="age-rating">
+                    <span class="rating-badge">PEGI 13</span>
+                    <span class="rating-badge">ESRB TEEN</span>
+                    <span class="rating-badge">Violence</span>
+                    <span class="rating-badge">In-App Purchases</span>
+                    <span class="rating-badge">Made in India</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== LOADER =====
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE NAVIGATION =====
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        navToggle.addEventListener('click', function() {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            this.classList.toggle('active');
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu
+                    if (window.innerWidth <= 992) {
+                        navMenu.style.display = 'none';
+                        navToggle.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== CHARACTER SLIDER =====
+        const sliderContainer = document.getElementById('sliderContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        
+        function updateSlider() {
+            sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + dots.length) % dots.length;
+            updateSlider();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % dots.length;
+            updateSlider();
+        });
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                updateSlider();
+            });
+        });
+
+        // ===== PARTICLES BACKGROUND =====
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            
+            const particleCount = 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 3 + 1}px;
+                    height: ${Math.random() * 3 + 1}px;
+                    background: var(--primary);
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.3 + 0.1};
+                    animation: float ${Math.random() * 20 + 10}s linear infinite ${Math.random() * 5}s;
+                `;
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0% {
+                        transform: translateY(0) translateX(0);
+                    }
+                    25% {
+                        transform: translateY(-100px) translateX(50px);
+                    }
+                    50% {
+                        transform: translateY(-200px) translateX(0);
+                    }
+                    75% {
+                        transform: translateY(-100px) translateX(-50px);
+                    }
+                    100% {
+                        transform: translateY(0) translateX(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        createParticles();
+
+        // ===== DOWNLOAD BUTTONS =====
+        document.querySelectorAll('.btn-primary, .download-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    const platform = this.classList.contains('playstore') ? 'Google Play' :
+                                   this.classList.contains('appstore') ? 'App Store' : 'Direct Download';
+                    alert(`You would be redirected to ${platform} to download Tactical Strike!`);
+                }
+            });
+        });
+
+        // ===== REGISTRATION BUTTONS =====
+        document.querySelectorAll('.tournament-actions .btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Tournament registration would open here. Players need to verify age and agree to terms.');
+            });
+        });
+
+        // ===== ANIMATE ON SCROLL =====
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.feature-card, .character-slide, .tournament-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll();
+
+        // ===== VISITOR COUNTER =====
+        function updateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const current = parseInt(counter.textContent.replace('M+', '000000').replace('L+', '00000').replace('★', ''));
+                if (!isNaN(current)) {
+                    const increment = Math.floor(Math.random() * 100);
+                    const newValue = current + increment;
+                    
+                    if (newValue >= 1000000) {
+                        counter.textContent = Math.floor(newValue / 1000000) + 'M+';
+                    } else if (newValue >= 100000) {
+                        counter.textContent = Math.floor(newValue / 100000) + 'L+';
+                    } else {
+                        counter.textContent = newValue;
+                    }
+                }
+            });
+        }
+        
+        // Update every 30 seconds
+        setInterval(updateCounter, 30000);
+
+        // ===== AGE VERIFICATION =====
+        document.querySelector('.nav-btn').addEventListener('click', function() {
+            const age = prompt('Please enter your age:');
+            if (age && parseInt(age) >= 13) {
+                alert('Welcome to Tactical Strike! You can now download the game.');
+                window.open('#download', '_self');
+            } else {
+                alert('You must be 13 or older to play Tactical Strike.');
+            }
+        });
+
+        // ===== COOKIE CONSENT =====
+        if (!localStorage.getItem('cookieConsent')) {
+            setTimeout(() => {
+                const consent = confirm('This website uses cookies to enhance your experience. Do you agree?');
+                localStorage.setItem('cookieConsent', consent ? 'accepted' : 'declined');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
